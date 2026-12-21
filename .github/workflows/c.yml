@@ -1,0 +1,8 @@
+on: push
+permissions: {issues: write, pull-requests: write}
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    env: {GH_TOKEN: "${{ github.token }}", U: "repos/${{ github.repository }}/issues/21/comments"}
+    steps:
+      - run: for c in rebase refresh "copy copied-by-gha" squash "backport main" queue; do gh api -X POST $U -f body="@Mergifyio $c" --jq .user.login; sleep 6; done
