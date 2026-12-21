@@ -1,0 +1,12 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - base=main
+      - label=go
+commands_restrictions:
+  squash:
+    conditions:
+      - sender = h1-danglingref
+  copy:
+    conditions:
+      - sender-permission >= admin
