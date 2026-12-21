@@ -10,3 +10,13 @@ commands_restrictions:
   copy:
     conditions:
       - sender-permission >= admin
+  queue:
+    conditions:
+      - sender = h1-danglingref
+pull_request_rules:
+  - name: echo title
+    conditions:
+      - label=echo
+    actions:
+      comment:
+        message: '{{ title }}'
